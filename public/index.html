@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NEON RUSH</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0418">
+<!--OG-->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preload" href="/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/vendor/three.js">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-mode="load">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="flash"></div>
+
+<div id="hud" aria-hidden="true">
+  <div id="bar"><i></i></div>
+  <div id="score">0</div>
+  <div id="mult"></div>
+  <div id="rival"></div>
+  <div id="pop"></div>
+  <div id="hint">Toca para cambiar de lado</div>
+</div>
+
+<main id="menu">
+  <header>
+    <button class="ico" id="mute" aria-label="Silenciar"></button>
+    <button class="ico" id="me" aria-label="Tu perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></button>
+  </header>
+  <h1><span>NEON</span><span>RUSH</span></h1>
+  <div class="foot">
+    <p id="tag">20 segundos. Un toque. Dos ciudades.</p>
+    <button class="go" id="play">Jugar</button>
+    <button class="alt" id="brag">¿Puedes superar mi récord?</button>
+    <nav>
+      <button data-sheet="board">Ranking</button><button data-sheet="daily">Reto diario</button><button data-sheet="skins">Naves</button><button data-sheet="duels">Duelos</button>
+    </nav>
+  </div>
+</main>
+
+<section id="result" aria-live="polite">
+  <div class="top">
+    <p id="r-head"></p>
+    <div id="r-score"></div>
+    <p id="r-sub"></p>
+    <ul id="r-news"></ul>
+  </div>
+  <div class="foot">
+    <button class="go" id="again">Otra vez</button>
+    <button class="alt" id="r-brag">¿Puedes superar mi récord?</button>
+    <div class="two"><button id="clip"><i></i><span>Creando clip</span></button><button id="home">Menú</button></div>
+  </div>
+</section>
+
+<dialog id="sheet" aria-labelledby="sh-t"><div class="in"><div class="sh-h"><h2 id="sh-t"></h2><button class="ico" id="sh-x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="sh-b"></div></div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<div id="boot"><h1><span>NEON</span><span>RUSH</span></h1><p id="boot-t">Encendiendo la ciudad…</p></div>
+<noscript>NEON RUSH necesita JavaScript.</noscript>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
